@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Visual - Análisis Estadístico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .mapa-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #1a2a6c;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+        
+        .contenido {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .seccion {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-top: 6px solid #1a2a6c;
+        }
+        
+        .seccion:nth-child(2) {
+            border-top-color: #b21f1f;
+        }
+        
+        .seccion:nth-child(3) {
+            border-top-color: #fdbb2d;
+        }
+        
+        .seccion:nth-child(4) {
+            border-top-color: #4CAF50;
+        }
+        
+        .seccion:nth-child(5) {
+            border-top-color: #9C27B0;
+        }
+        
+        .seccion-titulo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #dee2e6;
+        }
+        
+        .seccion-icono {
+            font-size: 2rem;
+            margin-right: 15px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            background: #1a2a6c;
+        }
+        
+        .seccion:nth-child(2) .seccion-icono {
+            background: #b21f1f;
+        }
+        
+        .seccion:nth-child(3) .seccion-icono {
+            background: #fdbb2d;
+        }
+        
+        .seccion:nth-child(4) .seccion-icono {
+            background: #4CAF50;
+        }
+        
+        .seccion:nth-child(5) .seccion-icono {
+            background: #9C27B0;
+        }
+        
+        .seccion h2 {
+            font-size: 1.6rem;
+            color: #1a2a6c;
+        }
+        
+        .seccion:nth-child(2) h2 {
+            color: #b21f1f;
+        }
+        
+        .seccion:nth-child(3) h2 {
+            color: #fdbb2d;
+        }
+        
+        .seccion:nth-child(4) h2 {
+            color: #4CAF50;
+        }
+        
+        .seccion:nth-child(5) h2 {
+            color: #9C27B0;
+        }
+        
+        .temas {
+            list-style-type: none;
+        }
+        
+        .tema {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+        
+        .tema i {
+            margin-right: 12px;
+            color: #1a2a6c;
+            font-size: 1.1rem;
+        }
+        
+        .seccion:nth-child(2) .tema i {
+            color: #b21f1f;
+        }
+        
+        .seccion:nth-child(3) .tema i {
+            color: #fdbb2d;
+        }
+        
+        .seccion:nth-child(4) .tema i {
+            color: #4CAF50;
+        }
+        
+        .seccion:nth-child(5) .tema i {
+            color: #9C27B0;
+        }
+        
+        .footer {
+            background: #1a2a6c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .contenido {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mapa-container">
+        <div class="header">
+            <h1>Análisis Estadístico de Datos</h1>
+            <p class="subtitle">Mapa visual de contenidos - Unidad 1</p>
+        </div>
+        
+        <div class="contenido">
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <div class="seccion-icono">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h2>Fundamentos Estadísticos</h2>
+                </div>
+                <ul class="temas">
+                    <li class="tema"><i class="fas fa-circle"></i> Conceptos Estadísticos</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Tipos de Datos</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Escalas de Medición</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Procesamiento de Datos</li>
+                </ul>
+            </div>
+            
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <div class="seccion-icono">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h2>Procesamiento de Datos</h2>
+                </div>
+                <ul class="temas">
+                    <li class="tema"><i class="fas fa-circle"></i> Extracción de Datos</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Transformación de Datos</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Datos Faltantes</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Variables Derivadas</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Valores Atípicos</li>
+                </ul>
+            </div>
+            
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <div class="seccion-icono">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h2>Estadística Descriptiva</h2>
+                </div>
+                <ul class="temas">
+                    <li class="tema"><i class="fas fa-circle"></i> Medidas de Tendencia Central</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Medidas de Dispersión</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Medidas de Posición</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Medidas de Forma</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Tablas de Contingencia</li>
+                </ul>
+            </div>
+            
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <div class="seccion-icono">
+                        <i class="fas fa-check-square"></i>
+                    </div>
+                    <h2>Tests Estadísticos</h2>
+                </div>
+                <ul class="temas">
+                    <li class="tema"><i class="fas fa-circle"></i> Test de Proporciones</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Test Exacto de Fisher</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Test de McNemar</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Ji-cuadrado de Pearson</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Kolmogorov-Smirnov</li>
+                </ul>
+            </div>
+            
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <div class="seccion-icono">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h2>Análisis Avanzado</h2>
+                </div>
+                <ul class="temas">
+                    <li class="tema"><i class="fas fa-circle"></i> Análisis de Clúster</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Distribución Normal</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Curva de Lorenz</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Índice de Gini</li>
+                    <li class="tema"><i class="fas fa-circle"></i> Intervalos de Confianza</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Mapa Visual de Contenidos - Unidad 1: Iniciación al Análisis Estadístico de Datos</p>
+        </div>
+    </div>
+</body>
+</html>
